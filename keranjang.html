@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="brutalism">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang — ZahrSoft°</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zahrsoft-theme')||'brutalism')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Titan+One&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="keranjang">
+
+<main class="page-cart">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-label">// Keranjang</span>
+      <h2>Keranjang kamu.</h2>
+      <p>Periksa produk sebelum checkout.</p>
+    </div>
+
+    <div id="cartContainer"></div>
+
+    <div class="cart-page-summary" id="cartSummary" style="display:none">
+      <div class="cart-page-total">
+        <span>Total</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <button class="btn lime checkout-btn" id="checkoutBtn">
+        CHECKOUT <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
