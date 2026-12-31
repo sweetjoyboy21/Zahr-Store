@@ -9,29 +9,65 @@
 <link rel="stylesheet" href="css/shared.css">
 </head>
 <body data-page="keranjang">
-
 <main class="page-cart">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-label">// Keranjang</span>
       <h2>Keranjang kamu.</h2>
-      <p>Periksa produk sebelum checkout.</p>
+      <p>Periksa produk lalu lanjut ke pembayaran manual.</p>
     </div>
 
     <div id="cartContainer"></div>
 
     <div class="cart-page-summary" id="cartSummary" style="display:none">
-      <div class="cart-page-total">
-        <span>Total</span>
-        <span id="cartTotal">Rp 0</span>
+      <div class="discount-box">
+        <input id="discountCode" placeholder="KODE DISKON" style="text-transform:uppercase">
+        <button class="btn cyan" id="applyDiscountBtn" type="button">TERAPKAN</button>
       </div>
-      <button class="btn lime checkout-btn" id="checkoutBtn">
-        CHECKOUT <i data-lucide="arrow-right"></i>
-      </button>
+      <div class="discount-msg" id="discountMsg"></div>
+
+      <div class="total-row"><span>Subtotal</span><span id="subtotalEl">Rp 0</span></div>
+      <div class="total-row" id="discountRow" style="display:none"><span>Diskon</span><span class="discount-val" id="discountVal">- Rp 0</span></div>
+      <div class="total-row grand"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+
+      <div class="payment-box">
+        <h3>Pembayaran Manual</h3>
+        <p style="font-size:.9rem;font-weight:500;margin-bottom:.5rem">
+          Scan QRIS di bawah, lalu transfer sesuai total. Setelah itu isi catatan dan klik <strong>"Saya sudah bayar"</strong>.
+        </p>
+
+        <div class="payment-qris">
+          <img src="assets/qris.png" alt="QRIS ZahrSoft"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'QRIS belum tersedia — taruh file di assets/qris.png',style:'font-family:var(--font-mono);font-size:.75rem;text-align:center;padding:2rem;color:#000'}))">
+        </div>
+
+        <div class="payment-contacts">
+          <a href="https://t.me/maklausehat" target="_blank" rel="noopener" class="payment-contact telegram">
+            <span class="ico">✈️</span>
+            <span>Telegram<br>@maklausehat</span>
+          </a>
+          <a href="https://wa.me/6285813354781" target="_blank" rel="noopener" class="payment-contact whatsapp">
+            <span class="ico">💬</span>
+            <span>WhatsApp<br>+62 858-1335-4781</span>
+          </a>
+          <a href="akun.html" class="payment-contact cs">
+            <span class="ico">🎧</span>
+            <span>Customer<br>Service</span>
+          </a>
+        </div>
+
+        <div class="field" style="margin-top:1rem">
+          <label>Catatan pembayaran (wajib)</label>
+          <textarea id="checkoutNotes" placeholder="Contoh: sudah transfer Rp 50.000 via QRIS, a.n. Budi" style="width:100%;border:var(--border);border-radius:var(--r-sm);background:var(--panel);color:var(--ink);padding:.85rem 1rem;font-family:var(--font-body);min-height:80px;resize:vertical"></textarea>
+        </div>
+
+        <button class="btn lime checkout-btn" id="checkoutBtn" type="button">
+          <i data-lucide="check-circle"></i> SAYA SUDAH BAYAR
+        </button>
+      </div>
     </div>
   </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="js/supabase.js"></script>
