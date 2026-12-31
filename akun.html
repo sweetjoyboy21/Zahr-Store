@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="brutalism">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akun — ZahrSoft°</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zahrsoft-theme')||'brutalism')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Titan+One&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="akun">
+
+<main class="page-account">
+  <div class="wrap">
+    <div class="account-head">
+      <div>
+        <span class="sec-label">// Akun</span>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">Riwayat pesanan.</h2>
+        <p style="font-family:var(--font-mono),monospace;font-size:.8rem;opacity:.7;margin-top:.5rem">
+          Masuk sebagai <strong id="accountEmail"></strong>
+        </p>
+      </div>
+      <a href="produk.html" class="btn">BELANJA LAGI <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <div id="ordersList">
+      <div class="empty-cart">Memuat pesanan...</div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
