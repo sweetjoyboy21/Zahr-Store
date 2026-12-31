@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="brutalism">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — ZahrSoft°</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zahrsoft-theme')||'brutalism')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Titan+One&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="register">
+
+<main class="page-auth">
+  <div class="wrap" style="width:100%">
+    <div class="auth-card">
+      <h1>Daftar.</h1>
+      <p class="sub">Buat akun untuk checkout dan riwayat pesanan.</p>
+      <form id="registerForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter">
+        </div>
+        <div class="field">
+          <label for="confirm">Konfirmasi Password</label>
+          <input id="confirm" name="confirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Ulangi password">
+        </div>
+        <button class="btn pink" type="submit">DAFTAR <i data-lucide="user-plus"></i></button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+      <div class="auth-alt">
+        Sudah punya akun? <a href="login.html">Masuk</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
