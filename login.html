@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="brutalism">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk — ZahrSoft°</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zahrsoft-theme')||'brutalism')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Titan+One&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="login">
+
+<main class="page-auth">
+  <div class="wrap" style="width:100%">
+    <div class="auth-card">
+      <h1>Masuk.</h1>
+      <p class="sub">Masuk untuk checkout dan lihat riwayat pesanan.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••">
+        </div>
+        <button class="btn lime" type="submit">MASUK <i data-lucide="log-in"></i></button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+      <div class="auth-alt">
+        Belum punya akun? <a href="register.html">Daftar</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
