@@ -534,3 +534,27 @@ footer a:hover{color:var(--pink)}
 
 /* --- Admin product form: field logo --- */
 .admin-form input[readonly] { opacity: .6; cursor: not-allowed; }
+/* FIX: profile-avatar harus positioned supaya overlay input nggak fullscreen */
+.profile-avatar {
+  position: relative;
+}
+
+/* Bikin area klik cuma di dalam avatar, bukan meluber ke viewport */
+.profile-avatar .avatar-upload {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Input file ikut ukuran label, bukan viewport */
+.profile-avatar .avatar-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
