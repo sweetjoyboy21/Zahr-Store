@@ -9,26 +9,11 @@
 <link rel="stylesheet" href="css/shared.css">
 </head>
 <body data-page="akun">
-
 <main class="page-account">
-  <div class="wrap">
-    <div class="account-head">
-      <div>
-        <span class="sec-label">// Akun</span>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">Riwayat pesanan.</h2>
-        <p style="font-family:var(--font-mono),monospace;font-size:.8rem;opacity:.7;margin-top:.5rem">
-          Masuk sebagai <strong id="accountEmail"></strong>
-        </p>
-      </div>
-      <a href="produk.html" class="btn">BELANJA LAGI <i data-lucide="arrow-right"></i></a>
-    </div>
-
-    <div id="ordersList">
-      <div class="empty-cart">Memuat pesanan...</div>
-    </div>
+  <div class="wrap" id="akunRoot">
+    <div class="empty-cart">Memuat akun...</div>
   </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="js/supabase.js"></script>
