@@ -40,8 +40,8 @@ function safeNext(fb = 'akun.html'){
 }
 
 const CAT_ICON = {
-  panel: 'server', vps: 'server-cog', domain: 'globe',
-  apk: 'smartphone', bot: 'bot', jasa: 'wrench', nokos: 'phone'
+  panel:'server', vps:'server-cog', domain:'globe',
+  apk:'smartphone', bot:'bot', jasa:'wrench', nokos:'phone'
 };
 function catIcon(cat){ return CAT_ICON[cat] || 'package'; }
 
@@ -52,9 +52,9 @@ function shellHeader(active){
     <div class="nav-inner">
       <a href="index.html" class="logo">Zahr<span>Store</span></a>
       <nav class="nav-links">
-        <a href="produk.html" class="${active === 'produk' ? 'active' : ''}">Produk</a>
-        <a href="transaksi.html" class="${active === 'transaksi' ? 'active' : ''}">Transaksi</a>
-        <a href="faq.html" class="${active === 'faq' ? 'active' : ''}">FAQ</a>
+        <a href="produk.html" class="${active==='produk'?'active':''}">Produk</a>
+        <a href="transaksi.html" class="${active==='transaksi'?'active':''}">Transaksi</a>
+        <a href="faq.html" class="${active==='faq'?'active':''}">FAQ</a>
       </nav>
       <div class="nav-right">
         <button class="btn dark theme-btn" id="themeBtn" aria-label="Pilih tema">
@@ -73,14 +73,14 @@ function shellHeader(active){
 
 function shellBottom(active){
   const a = (href, key, icon, label) => `
-    <a href="${href}" class="${active === key ? 'active' : ''}">
+    <a href="${href}" class="${active===key?'active':''}">
       <i data-lucide="${icon}"></i><span>${label}</span>
     </a>`;
   return `
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     ${a('index.html','home','home','Home')}
     ${a('produk.html','produk','shopping-bag','Produk')}
-    <a href="transaksi.html" class="${active === 'transaksi' ? 'active' : ''}">
+    <a href="transaksi.html" class="${active==='transaksi'?'active':''}">
       <i data-lucide="receipt"></i><span>Transaksi</span>
     </a>
     ${a('faq.html','faq','help-circle','FAQ')}
@@ -111,6 +111,10 @@ function shellThemePanel(){
       ${opt('retro','Retro','sw-retro')}
       ${opt('modern','Modern','sw-modern')}
       ${opt('lego','Lego','sw-lego')}
+      ${opt('cyberpunk','Cyberpunk','sw-cyberpunk')}
+      ${opt('terminal','Terminal','sw-terminal')}
+      ${opt('neumorphism','Neumorphism','sw-neumorphism')}
+      ${opt('vaporwave','Vaporwave','sw-vaporwave')}
     </div>
   </div>`;
 }
@@ -153,8 +157,7 @@ function shellFooter(){
 function initShell(active){
   document.body.insertAdjacentHTML('afterbegin', shellHeader(active));
   document.body.insertAdjacentHTML('beforeend',
-    shellBottom(active) + shellThemePanel() + shellFooter() + `<div class="toast" id="toast"></div>`
-  );
+    shellBottom(active) + shellThemePanel() + shellFooter() + `<div class="toast" id="toast"></div>`);
   refreshIcons();
 }
 
@@ -165,8 +168,7 @@ function applyTheme(t){
   syncThemeActive(t);
 }
 function syncThemeActive(t){
-  document.querySelectorAll('.theme-option').forEach(o =>
-    o.classList.toggle('active', o.dataset.theme === t));
+  document.querySelectorAll('.theme-option').forEach(o => o.classList.toggle('active', o.dataset.theme === t));
 }
 function initThemePanel(){
   const panel = document.getElementById('themePanel');
@@ -194,9 +196,7 @@ async function loadProfile(userId, email){
   try {
     const { data, error } = await sb.from('profiles').select('*').eq('id', userId).maybeSingle();
     if (data) return data;
-    if (error && error.code !== 'PGRST116'){
-      console.error('loadProfile error:', error.message);
-    }
+    if (error && error.code !== 'PGRST116') console.error('loadProfile error:', error.message);
     return await createProfile(userId, email);
   } catch(e){
     console.error('loadProfile exception:', e);
@@ -213,12 +213,9 @@ async function createProfile(userId, email){
       for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)];
       const base = (email || 'user').split('@')[0] || 'user';
       const { data, error } = await sb.from('profiles').insert({
-        id: userId,
-        user_code: code,
-        username: base,
-        display_name: base,
-        role: isOwner ? 'owner' : 'buyer',
-        verified: isOwner
+        id: userId, user_code: code,
+        username: base, display_name: base,
+        role: isOwner ? 'owner' : 'buyer', verified: isOwner
       }).select().single();
       if (data) return data;
       if (error && error.code === '23505') continue;
@@ -226,10 +223,7 @@ async function createProfile(userId, email){
       return null;
     }
     return null;
-  } catch(e){
-    console.error('createProfile exception:', e);
-    return null;
-  }
+  } catch(e){ console.error('createProfile exception:', e); return null; }
 }
 
 function isAdminOrOwner(p){ return p && ['admin','owner'].includes(p.role); }
@@ -241,7 +235,6 @@ async function initAuthUI(){
   CURRENT_SESSION = session;
   if (session) CURRENT_PROFILE = await loadProfile(session.user.id, session.user.email);
   renderAuthArea(session);
-
   sb.auth.onAuthStateChange(async (_e, s) => {
     CURRENT_SESSION = s;
     CURRENT_PROFILE = s ? await loadProfile(s.user.id, s.user.email) : null;
@@ -252,24 +245,20 @@ async function initAuthUI(){
 async function renderAuthArea(session){
   const el = document.querySelector('[data-auth-area]');
   if (!el) return;
-
   if (!session?.user){
     el.innerHTML = `<a href="login.html" class="btn dark sm"><i data-lucide="log-in"></i><span>Masuk</span></a>`;
     refreshIcons();
     return;
   }
-
   const p = CURRENT_PROFILE || await loadProfile(session.user.id, session.user.email);
   const display = p?.display_name || p?.username || (session.user.email || '').split('@')[0];
   const verifiedIcon = p?.verified ? `<i data-lucide="badge-check" class="verified-icon"></i>` : '';
   const roleBadge = p?.role && p.role !== 'buyer' ? `<span class="role-badge role-${p.role}">${p.role}</span>` : '';
-
   el.innerHTML = `
     <a href="akun.html" class="user-chip" title="${escapeHtml(session.user.email)}">
       <i data-lucide="user"></i>
       <span>${escapeHtml(display)}</span>
-      ${verifiedIcon}
-      ${roleBadge}
+      ${verifiedIcon}${roleBadge}
     </a>
     <button class="btn dark sm" id="logoutBtn" title="Keluar">
       <i data-lucide="log-out"></i>
@@ -278,30 +267,19 @@ async function renderAuthArea(session){
   refreshIcons();
 }
 
-async function logout(){
-  await sb.auth.signOut();
-  location.href = 'index.html';
-}
+async function logout(){ await sb.auth.signOut(); location.href = 'index.html'; }
 
 async function requireAuth(next = 'akun.html'){
   const { data: { session } } = await sb.auth.getSession();
-  if (!session){
-    location.href = 'login.html?next=' + encodeURIComponent(next);
-    return null;
-  }
+  if (!session){ location.href = 'login.html?next=' + encodeURIComponent(next); return null; }
   CURRENT_SESSION = session;
-  if (!CURRENT_PROFILE){
-    CURRENT_PROFILE = await loadProfile(session.user.id, session.user.email);
-  }
+  if (!CURRENT_PROFILE) CURRENT_PROFILE = await loadProfile(session.user.id, session.user.email);
   return session;
 }
 
 /* ================= CART ================= */
 const CART_KEY = 'zahrstore-cart';
-function getCart(){
-  try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
-  catch(e){ return []; }
-}
+function getCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ return []; } }
 function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadges(); }
 function updateCartBadges(){
   const n = getCart().reduce((s, i) => s + i.qty, 0);
@@ -318,7 +296,7 @@ function addToCart(product, plan, qty = 1){
     plan_id: plan.id, plan_name: plan.name,
     price: plan.price, old_price: plan.old_price || null,
     image: product.image, logo: product.logo || product.image,
-    color: product.color || '#eee', category: product.category, qty
+    category: product.category, qty
   });
   saveCart(cart);
   showToast(`${product.name} x${qty} ditambahkan`);
@@ -338,7 +316,7 @@ window.changeCartQty = changeCartQty;
 function productThumb(p){
   const badge = p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : '';
   return `
-    <div class="thumb-wrap" style="background:${p.color || 'var(--panel)'}">
+    <div class="thumb-wrap">
       ${badge}
       <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.name)}" loading="lazy"
         onerror="this.classList.add('failed');this.parentElement.classList.add('fallback')">
@@ -433,24 +411,18 @@ async function initDetail(){
   DETAIL_PLAN = plans[0] || null;
   DETAIL_QTY = 1;
   document.title = data.name + ' - Zahr Store';
-
   const logoImg = data.logo || data.image || '';
   const bannerImg = data.image || '';
-
   root.innerHTML = `
-    <a href="produk.html" class="breadcrumb">
-      <i data-lucide="arrow-left"></i> Kembali ke Produk
-    </a>
-
-    <div class="detail-banner" style="background:${data.color || 'var(--panel)'}">
+    <a href="produk.html" class="breadcrumb"><i data-lucide="arrow-left"></i> Kembali ke Produk</a>
+    <div class="detail-banner">
       ${data.badge ? `<span class="detail-badge">${escapeHtml(data.badge)}</span>` : ''}
       <img src="${escapeHtml(bannerImg)}" alt="${escapeHtml(data.name)}"
         onerror="this.classList.add('failed');this.parentElement.classList.add('fallback')">
       <div class="detail-banner-fallback"><i data-lucide="${catIcon(data.category)}"></i></div>
     </div>
-
     <div class="detail-body">
-      <div class="detail-logo" style="background:${data.color || 'var(--panel)'}">
+      <div class="detail-logo">
         <img src="${escapeHtml(logoImg)}" alt="${escapeHtml(data.name)}"
           onerror="this.classList.add('failed');this.parentElement.classList.add('fallback')">
         <div class="detail-logo-fallback"><i data-lucide="${catIcon(data.category)}"></i></div>
@@ -547,9 +519,7 @@ async function initKeranjang(){
   APPLIED_DISCOUNT = null;
   renderCartPage();
   const btn = document.getElementById('applyDiscountBtn');
-  if (btn) btn.addEventListener('click', () => {
-    applyDiscountCode(document.getElementById('discountCode').value);
-  });
+  if (btn) btn.addEventListener('click', () => applyDiscountCode(document.getElementById('discountCode').value));
   const co = document.getElementById('checkoutBtn');
   co?.addEventListener('click', checkout);
 }
@@ -564,25 +534,18 @@ function showDiscountMsg(text, type){
 async function applyDiscountCode(code){
   code = (code || '').trim().toUpperCase();
   if (!code) return showDiscountMsg('Masukkan kode diskon', 'error');
-
-  const { data } = await sb.from('discount_codes')
-    .select('*').eq('code', code).eq('is_active', true).maybeSingle();
-
+  const { data } = await sb.from('discount_codes').select('*').eq('code', code).eq('is_active', true).maybeSingle();
   if (!data){ APPLIED_DISCOUNT = null; renderCartPage(); return showDiscountMsg('Kode tidak ditemukan', 'error'); }
   if (data.expires_at && new Date(data.expires_at) < new Date()){ return showDiscountMsg('Kode sudah expired', 'error'); }
   if (data.max_uses && data.used_count >= data.max_uses){ return showDiscountMsg('Kode sudah habis', 'error'); }
-
   const cartTotal = getCart().reduce((s, i) => s + i.price * i.qty, 0);
   if (cartTotal < data.min_purchase){
-    APPLIED_DISCOUNT = null;
-    renderCartPage();
+    APPLIED_DISCOUNT = null; renderCartPage();
     return showDiscountMsg(`Minimal pembelian ${formatRupiah(data.min_purchase)}`, 'error');
   }
-
   let calc = data.discount_type === 'percent'
     ? Math.floor(cartTotal * data.discount_value / 100)
     : Math.min(data.discount_value, cartTotal);
-
   APPLIED_DISCOUNT = { ...data, calculated: calc };
   showDiscountMsg(`Kode "${data.code}" berhasil - diskon ${formatRupiah(calc)}`, 'success');
   renderCartPage();
@@ -596,14 +559,12 @@ function renderCartPage(){
   const discountVal = document.getElementById('discountVal');
   const subtotalEl = document.getElementById('subtotalEl');
   if (!container) return;
-
   const cart = getCart();
   if (!cart.length){
     if (summary) summary.style.display = 'none';
     container.innerHTML = `<div class="empty-cart">Keranjang masih kosong.<br><a href="produk.html">Lihat produk</a></div>`;
     return;
   }
-
   let subtotal = 0;
   container.innerHTML = cart.map(item => {
     const st = item.price * item.qty;
@@ -612,11 +573,10 @@ function renderCartPage(){
     const icon = catIcon(item.category);
     return `
       <div class="cart-page-item">
-        <div class="thumb" style="background:${item.color || 'var(--panel)'}">
+        <div class="thumb">
           <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.product_name)}"
-            onerror="this.classList.add('failed');this.parentElement.classList.add('fallback')"
-            style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain">
-          <div class="thumb-fallback" style="display:none"><i data-lucide="${icon}"></i></div>
+            onerror="this.classList.add('failed');this.parentElement.classList.add('fallback')">
+          <div class="thumb-fallback"><i data-lucide="${icon}"></i></div>
         </div>
         <div class="info">
           <a href="detail.html?id=${encodeURIComponent(item.product_id)}" style="text-decoration:none;color:inherit">
@@ -635,10 +595,8 @@ function renderCartPage(){
         </div>
       </div>`;
   }).join('');
-
   const disc = APPLIED_DISCOUNT?.calculated || 0;
   const total = subtotal - disc;
-
   if (summary) summary.style.display = 'block';
   if (subtotalEl) subtotalEl.textContent = formatRupiah(subtotal);
   if (discountRow){
@@ -653,56 +611,40 @@ window.renderCartPage = renderCartPage;
 async function checkout(){
   const cart = getCart();
   if (!cart.length) return showToast('Keranjang masih kosong');
-
   const session = await requireAuth('keranjang.html');
   if (!session) return;
-
   const notesEl = document.getElementById('checkoutNotes');
   const notes = (notesEl?.value || '').trim();
   if (notes.length < 3) return showToast('Isi catatan pembayaran dulu');
-
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const discountAmount = APPLIED_DISCOUNT?.calculated || 0;
   const total = subtotal - discountAmount;
-
   const items = cart.map(i => ({
     product_id: i.product_id, product_name: i.product_name,
     plan_id: i.plan_id, plan_name: i.plan_name,
     price: i.price, quantity: i.qty
   }));
-
   const btn = document.getElementById('checkoutBtn');
   if (btn) btn.disabled = true;
-
   const { data: tx, error } = await sb.from('transactions').insert({
-    user_id: session.user.id,
-    items,
-    subtotal,
+    user_id: session.user.id, items, subtotal,
     discount_code: APPLIED_DISCOUNT?.code || null,
-    discount_amount: discountAmount,
-    total,
-    status: 'pending',
-    payment_method: 'qris',
-    notes
+    discount_amount: discountAmount, total,
+    status: 'pending', payment_method: 'qris', notes
   }).select().single();
-
   if (error){
     if (btn) btn.disabled = false;
     return showToast('Gagal: ' + error.message);
   }
-
   if (APPLIED_DISCOUNT){
     await sb.from('discount_usage').insert({
-      user_id: session.user.id,
-      code: APPLIED_DISCOUNT.code,
-      transaction_id: tx.id,
-      discount_amount: discountAmount
+      user_id: session.user.id, code: APPLIED_DISCOUNT.code,
+      transaction_id: tx.id, discount_amount: discountAmount
     });
     await sb.from('discount_codes')
       .update({ used_count: (APPLIED_DISCOUNT.used_count || 0) + 1 })
       .eq('id', APPLIED_DISCOUNT.id);
   }
-
   localStorage.removeItem(CART_KEY);
   updateCartBadges();
   APPLIED_DISCOUNT = null;
@@ -710,24 +652,15 @@ async function checkout(){
   setTimeout(() => location.href = 'transaksi.html', 800);
 }
 
-/* ================= TRANSAKSI (user) ================= */
-const STATUS_LABEL = {
-  pending: 'Menunggu', processing: 'Diproses',
-  success: 'Berhasil', failed: 'Gagal', cancelled: 'Dibatalkan'
-};
+/* ================= TRANSAKSI ================= */
+const STATUS_LABEL = { pending:'Menunggu', processing:'Diproses', success:'Berhasil', failed:'Gagal', cancelled:'Dibatalkan' };
 
 async function initTransaksi(){
   const session = await requireAuth('transaksi.html');
   if (!session) return;
-
   const list = document.getElementById('txList');
-  const { data, error } = await sb.from('transactions')
-    .select('*').order('created_at', { ascending: false });
-
-  if (error){
-    list.innerHTML = `<div class="empty-cart">Gagal memuat: ${escapeHtml(error.message)}</div>`;
-    return;
-  }
+  const { data, error } = await sb.from('transactions').select('*').order('created_at', { ascending: false });
+  if (error){ list.innerHTML = `<div class="empty-cart">Gagal memuat: ${escapeHtml(error.message)}</div>`; return; }
   if (!data || !data.length){
     list.innerHTML = `<div class="empty-cart">Belum ada transaksi. <a href="produk.html">Mulai belanja</a></div>`;
     return;
@@ -741,7 +674,6 @@ function txCardHTML(t){
   const itemsHtml = items.map(i =>
     `<div class="admin-row-meta">${escapeHtml(i.product_name)} - ${escapeHtml(i.plan_name || '')} - ${i.quantity}x ${formatRupiah(i.price)}</div>`
   ).join('');
-
   return `
     <div class="admin-row">
       <div class="admin-row-head">
@@ -809,64 +741,43 @@ async function initRegister(){
 async function initAkun(){
   const session = await requireAuth('akun.html');
   if (!session) return;
-
-  if (!CURRENT_PROFILE){
-    CURRENT_PROFILE = await loadProfile(session.user.id, session.user.email);
-  }
-
+  if (!CURRENT_PROFILE) CURRENT_PROFILE = await loadProfile(session.user.id, session.user.email);
   const root = document.getElementById('akunRoot');
   if (!root) return;
-
   if (!CURRENT_PROFILE){
-    root.innerHTML = `
-      <div class="empty-cart">
-        Gagal memuat profil. Coba refresh.<br>
-        <button class="btn" onclick="location.reload()">
-          <i data-lucide="refresh-cw"></i> REFRESH
-        </button>
-      </div>`;
+    root.innerHTML = `<div class="empty-cart">Gagal memuat profil. Coba refresh.<br><button class="btn" onclick="location.reload()"><i data-lucide="refresh-cw"></i> REFRESH</button></div>`;
     refreshIcons();
     return;
   }
-
   const profile = CURRENT_PROFILE;
   const initial = (profile.display_name || profile.username || 'U').slice(0, 1).toUpperCase();
   const verifiedIcon = profile.verified ? `<i data-lucide="badge-check" class="verified-icon"></i>` : '';
-  const roleBadge = profile.role && profile.role !== 'buyer'
-    ? `<span class="role-badge role-${profile.role}">${profile.role}</span>` : '';
+  const roleBadge = profile.role && profile.role !== 'buyer' ? `<span class="role-badge role-${profile.role}">${profile.role}</span>` : '';
 
   root.innerHTML = `
     <div class="profile-card">
       <div class="profile-avatar" id="profileAvatar">
-        ${profile.avatar_url
-          ? `<img src="${escapeHtml(profile.avatar_url)}" alt="avatar">`
-          : `<span>${escapeHtml(initial)}</span>`}
-        <label class="avatar-upload avatar-upload-overlay" title="Ganti foto">
+        ${profile.avatar_url ? `<img src="${escapeHtml(profile.avatar_url)}" alt="avatar">` : `<span>${escapeHtml(initial)}</span>`}
+        <label class="avatar-upload" title="Ganti foto">
           <input type="file" id="avatarInput" accept="image/*">
-          <span>GANTI</span>
+          <span class="avatar-upload-overlay">GANTI</span>
         </label>
       </div>
       <div class="profile-info">
         <div class="profile-name">
           ${escapeHtml(profile.display_name || profile.username || 'User')}
-          ${verifiedIcon}
-          ${roleBadge}
+          ${verifiedIcon}${roleBadge}
         </div>
         <div class="profile-username">@${escapeHtml(profile.username || '-')} - ${escapeHtml(session.user.email || '')}</div>
         <div class="profile-code" title="ID tidak bisa diganti">ID: ${escapeHtml(profile.user_code)}</div>
       </div>
-      ${isAdminOrOwner(profile) ? `
-        <a href="admin.html" class="btn dark">
-          <i data-lucide="shield"></i> ADMIN PANEL
-        </a>` : ''}
+      ${isAdminOrOwner(profile) ? `<a href="admin.html" class="btn dark"><i data-lucide="shield"></i> ADMIN PANEL</a>` : ''}
     </div>
-
     <div class="account-tabs">
       <button class="account-tab active" data-tab="profil">Profil</button>
       <button class="account-tab" data-tab="pengaduan">Pengaduan</button>
       <button class="account-tab" data-tab="diskon">Riwayat Diskon</button>
     </div>
-
     <div class="account-panel" id="tab-profil"></div>
     <div class="account-panel" id="tab-pengaduan" hidden></div>
     <div class="account-panel" id="tab-diskon" hidden></div>
@@ -916,9 +827,7 @@ async function initAkun(){
         <label>ID (tidak bisa diganti)</label>
         <input value="${escapeHtml(profile.user_code)}" readonly>
       </div>
-      <button class="btn lime" type="submit">
-        <i data-lucide="save"></i> SIMPAN PERUBAHAN
-      </button>
+      <button class="btn lime" type="submit"><i data-lucide="save"></i> SIMPAN PERUBAHAN</button>
     </form>`;
 
   document.getElementById('profileForm').addEventListener('submit', async e => {
@@ -952,9 +861,7 @@ async function loadPengaduan(){
         <label>Pesan</label>
         <textarea name="message" required placeholder="Ceritakan masalahmu..."></textarea>
       </div>
-      <button class="btn pink" type="submit">
-        <i data-lucide="send"></i> KIRIM PENGADUAN
-      </button>
+      <button class="btn pink" type="submit"><i data-lucide="send"></i> KIRIM PENGADUAN</button>
     </form>
     <div id="complaintsList"><div class="empty-cart">Memuat...</div></div>`;
 
@@ -963,7 +870,7 @@ async function loadPengaduan(){
   if (!data || !data.length){
     list.innerHTML = `<div class="empty-cart">Belum ada pengaduan.</div>`;
   } else {
-    const label = { open: 'Terbuka', in_progress: 'Diproses', resolved: 'Selesai' };
+    const label = { open:'Terbuka', in_progress:'Diproses', resolved:'Selesai' };
     list.innerHTML = data.map(c => `
       <div class="admin-row">
         <div class="admin-row-head">
@@ -975,8 +882,7 @@ async function loadPengaduan(){
         </div>
         <div class="admin-row-meta" style="margin-top:.4rem">${escapeHtml(c.message)}</div>
         ${c.reply ? `<div class="admin-row-meta" style="margin-top:.5rem;padding:.5rem .75rem;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--yellow);color:#000"><strong>Balasan CS:</strong> ${escapeHtml(c.reply)}</div>` : ''}
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
   document.getElementById('complaintForm').addEventListener('submit', async e => {
@@ -1019,18 +925,14 @@ async function loadDiskonHistory(){
 async function initAdmin(){
   const session = await requireAuth('admin.html');
   if (!session) return;
-
   const p = CURRENT_PROFILE;
   if (!isCSOrUp(p)){
-    document.getElementById('adminRoot').innerHTML = `
-      <div class="empty-cart">Akses ditolak. Halaman ini hanya untuk CS, Admin, dan Owner.<br>
-      <a href="akun.html">Kembali ke akun</a></div>`;
+    document.getElementById('adminRoot').innerHTML = `<div class="empty-cart">Akses ditolak. Halaman ini hanya untuk CS, Admin, dan Owner.<br><a href="akun.html">Kembali ke akun</a></div>`;
     return;
   }
-
   document.getElementById('adminHeader').innerHTML = `
     <div>
-      <span class="sec-label">// Admin Panel</span>
+      <span class="sec-label">Admin Panel</span>
       <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Panel ${escapeHtml(p.role)}</h1>
     </div>
     <span class="role-badge role-${p.role}">${p.role}</span>`;
@@ -1045,7 +947,6 @@ async function initAdmin(){
       loadAdminTab(t.dataset.tab);
     });
   });
-
   loadAdminTab('transactions');
 }
 
@@ -1060,28 +961,19 @@ async function loadAdminTab(tab){
 async function fetchProfileMap(ids){
   const unique = [...new Set(ids.filter(Boolean))];
   if (!unique.length) return {};
-  const { data } = await sb.from('profiles')
-    .select('id, display_name, username, user_code, verified, role').in('id', unique);
+  const { data } = await sb.from('profiles').select('id,display_name,username,user_code,verified,role').in('id', unique);
   const map = {};
   (data || []).forEach(p => { map[p.id] = p; });
   return map;
 }
 
-/* ----- TRANSAKSI ----- */
 async function loadAdminTransactions(){
   const el = document.getElementById('tab-transactions');
   el.innerHTML = `<div class="empty-cart">Memuat...</div>`;
-
-  const { data, error } = await sb.from('transactions')
-    .select('*').order('created_at', { ascending: false });
-  if (error || !data || !data.length){
-    el.innerHTML = `<div class="empty-cart">Belum ada transaksi.</div>`;
-    return;
-  }
-
+  const { data, error } = await sb.from('transactions').select('*').order('created_at', { ascending: false });
+  if (error || !data || !data.length){ el.innerHTML = `<div class="empty-cart">Belum ada transaksi.</div>`; return; }
   const profMap = await fetchProfileMap(data.map(t => t.user_id));
   const canUpdate = isAdminOrOwner(CURRENT_PROFILE);
-
   el.innerHTML = data.map(t => {
     const prof = profMap[t.user_id] || {};
     const items = Array.isArray(t.items) ? t.items : [];
@@ -1128,7 +1020,6 @@ async function adminUpdateTx(id){
   loadAdminTransactions();
 }
 
-/* ----- PRODUK ----- */
 async function loadAdminProducts(){
   const el = document.getElementById('tab-products');
   el.innerHTML = `
@@ -1170,20 +1061,14 @@ async function loadAdminProducts(){
         <input name="plan_name" required placeholder="Standar">
       </div>
       <div class="field">
-        <label>URL Gambar (banner)</label>
+        <label>URL Gambar</label>
         <input name="image" placeholder="assets/products/nama.png">
       </div>
       <div class="field">
         <label>URL Logo (opsional)</label>
         <input name="logo" placeholder="Kosongkan untuk pakai gambar banner">
       </div>
-      <div class="field">
-        <label>Warna background</label>
-        <input name="color" value="#FFE14D">
-      </div>
-      <button class="btn lime" type="submit">
-        <i data-lucide="plus"></i> TAMBAH PRODUK
-      </button>
+      <button class="btn lime" type="submit"><i data-lucide="plus"></i> TAMBAH PRODUK</button>
     </form>
     <div id="productsAdminList"><div class="empty-cart">Memuat...</div></div>`;
 
@@ -1198,9 +1083,7 @@ async function loadAdminProducts(){
       long_description: f.long_description.value.trim() || null,
       image: f.image.value.trim() || `assets/products/${id}.png`,
       logo: f.logo.value.trim() || null,
-      color: f.color.value.trim() || '#FFE14D',
-      is_active: true,
-      sort_order: 99
+      is_active: true, sort_order: 99
     });
     if (error) return showToast('Gagal: ' + error.message);
     const planName = f.plan_name.value.trim() || 'Standar';
@@ -1213,13 +1096,9 @@ async function loadAdminProducts(){
     loadAdminProducts();
   });
 
-  const { data } = await sb.from('products')
-    .select('*, product_plans(*)').order('sort_order', { ascending: true });
+  const { data } = await sb.from('products').select('*, product_plans(*)').order('sort_order', { ascending: true });
   const list = document.getElementById('productsAdminList');
-  if (!data || !data.length){
-    list.innerHTML = `<div class="empty-cart">Belum ada produk.</div>`;
-    return;
-  }
+  if (!data || !data.length){ list.innerHTML = `<div class="empty-cart">Belum ada produk.</div>`; return; }
   list.innerHTML = data.map(p => `
     <div class="admin-row">
       <div class="admin-row-head">
@@ -1260,7 +1139,6 @@ async function adminDeleteProduct(id){
   loadAdminProducts();
 }
 
-/* ----- DISKON ----- */
 async function loadAdminDiscounts(){
   const el = document.getElementById('tab-discounts');
   el.innerHTML = `
@@ -1292,9 +1170,7 @@ async function loadAdminDiscounts(){
         <label>Deskripsi</label>
         <input name="description" placeholder="Diskon spesial">
       </div>
-      <button class="btn lime" type="submit">
-        <i data-lucide="plus"></i> BUAT DISKON
-      </button>
+      <button class="btn lime" type="submit"><i data-lucide="plus"></i> BUAT DISKON</button>
     </form>
     <div id="discountsList"><div class="empty-cart">Memuat...</div></div>`;
 
@@ -1303,14 +1179,12 @@ async function loadAdminDiscounts(){
     const f = e.target;
     const code = f.code.value.trim().toUpperCase();
     const { error } = await sb.from('discount_codes').insert({
-      code,
-      description: f.description.value.trim() || null,
+      code, description: f.description.value.trim() || null,
       discount_type: f.discount_type.value,
       discount_value: parseInt(f.discount_value.value),
       min_purchase: parseInt(f.min_purchase.value) || 0,
       max_uses: f.max_uses.value ? parseInt(f.max_uses.value) : null,
-      is_active: true,
-      created_by: CURRENT_SESSION.user.id
+      is_active: true, created_by: CURRENT_SESSION.user.id
     });
     if (error) return showToast('Gagal: ' + error.message);
     showToast('Diskon dibuat');
@@ -1318,13 +1192,9 @@ async function loadAdminDiscounts(){
     loadAdminDiscounts();
   });
 
-  const { data } = await sb.from('discount_codes')
-    .select('*').order('created_at', { ascending: false });
+  const { data } = await sb.from('discount_codes').select('*').order('created_at', { ascending: false });
   const list = document.getElementById('discountsList');
-  if (!data || !data.length){
-    list.innerHTML = `<div class="empty-cart">Belum ada diskon.</div>`;
-    return;
-  }
+  if (!data || !data.length){ list.innerHTML = `<div class="empty-cart">Belum ada diskon.</div>`; return; }
   list.innerHTML = data.map(d => `
     <div class="admin-row">
       <div class="admin-row-head">
@@ -1359,18 +1229,13 @@ async function adminDeleteDiscount(id){
   loadAdminDiscounts();
 }
 
-/* ----- PENGADUAN ----- */
 async function loadAdminComplaints(){
   const el = document.getElementById('tab-complaints');
   el.innerHTML = `<div class="empty-cart">Memuat...</div>`;
-  const { data } = await sb.from('complaints')
-    .select('*').order('created_at', { ascending: false });
-  if (!data || !data.length){
-    el.innerHTML = `<div class="empty-cart">Belum ada pengaduan.</div>`;
-    return;
-  }
+  const { data } = await sb.from('complaints').select('*').order('created_at', { ascending: false });
+  if (!data || !data.length){ el.innerHTML = `<div class="empty-cart">Belum ada pengaduan.</div>`; return; }
   const profMap = await fetchProfileMap(data.map(c => c.user_id));
-  const label = { open: 'Terbuka', in_progress: 'Diproses', resolved: 'Selesai' };
+  const label = { open:'Terbuka', in_progress:'Diproses', resolved:'Selesai' };
   el.innerHTML = data.map(c => {
     const prof = profMap[c.user_id] || {};
     return `
@@ -1405,7 +1270,6 @@ async function adminReplyComplaint(id){
   loadAdminComplaints();
 }
 
-/* ----- USERS ----- */
 async function loadAdminUsers(){
   const el = document.getElementById('tab-users');
   el.innerHTML = `<div class="empty-cart">Memuat...</div>`;
