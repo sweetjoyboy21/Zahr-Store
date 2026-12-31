@@ -421,3 +421,116 @@ footer a:hover{color:var(--pink)}
   .admin-form{grid-template-columns:1fr}
   .profile-avatar{width:72px;height:72px}
 }
+/* =========================================================
+   v3 FIX: image sizing + fallback lucide + no-emoji
+   ========================================================= */
+
+/* --- Product card thumbnail: contain, ikut ukuran gambar --- */
+.product-card .thumb-wrap {
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  height: 130px;
+}
+.product-card .thumb-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.product-card .thumb-wrap img.failed { display: none; }
+
+.thumb-fallback {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.thumb-fallback .lucide {
+  width: 2.75rem;
+  height: 2.75rem;
+  stroke-width: 1.75;
+  opacity: .85;
+}
+.thumb-wrap.fallback .thumb-fallback { display: grid; }
+.thumb-wrap.fallback img { display: none; }
+
+/* --- Detail banner: contain, ikut aspek gambar --- */
+.detail-banner {
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+.detail-banner img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,.25));
+}
+.detail-banner img.failed { display: none; }
+.detail-banner-fallback {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.detail-banner-fallback .lucide {
+  width: 5rem;
+  height: 5rem;
+  stroke-width: 1.5;
+  opacity: .7;
+}
+.detail-banner.fallback .detail-banner-fallback { display: grid; }
+.detail-banner.fallback img { display: none; }
+
+/* --- Detail logo: contain --- */
+.detail-logo {
+  padding: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.detail-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.detail-logo img.failed { display: none; }
+.detail-logo-fallback {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.detail-logo-fallback .lucide {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2;
+}
+.detail-logo.fallback .detail-logo-fallback { display: grid; }
+.detail-logo.fallback img { display: none; }
+
+/* --- Payment contact icons (lucide, bukan emoji) --- */
+.payment-contact .ico {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0;
+}
+.payment-contact .ico .lucide {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2;
+}
+
+/* --- Admin product form: field logo --- */
+.admin-form input[readonly] { opacity: .6; cursor: not-allowed; }
